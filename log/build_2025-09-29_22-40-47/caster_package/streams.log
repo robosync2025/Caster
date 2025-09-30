@@ -1,0 +1,42 @@
+[1.881s] Invoking command in '/home/annette-robosync/caster_ws/src/caster_package': PYTHONPATH=/home/annette-robosync/caster_ws/build/caster_package/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/annette-robosync/caster_ws/install/caster_package/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/caster_package build --build-base /home/annette-robosync/caster_ws/build/caster_package/build install --record /home/annette-robosync/caster_ws/build/caster_package/install.log --single-version-externally-managed install_data
+[2.532s] running egg_info
+[2.534s] creating ../../build/caster_package/caster_package.egg-info
+[2.536s] writing ../../build/caster_package/caster_package.egg-info/PKG-INFO
+[2.537s] writing dependency_links to ../../build/caster_package/caster_package.egg-info/dependency_links.txt
+[2.538s] writing entry points to ../../build/caster_package/caster_package.egg-info/entry_points.txt
+[2.538s] writing requirements to ../../build/caster_package/caster_package.egg-info/requires.txt
+[2.541s] writing top-level names to ../../build/caster_package/caster_package.egg-info/top_level.txt
+[2.543s] writing manifest file '../../build/caster_package/caster_package.egg-info/SOURCES.txt'
+[2.548s] reading manifest file '../../build/caster_package/caster_package.egg-info/SOURCES.txt'
+[2.550s] writing manifest file '../../build/caster_package/caster_package.egg-info/SOURCES.txt'
+[2.550s] running build
+[2.551s] running build_py
+[2.551s] creating /home/annette-robosync/caster_ws/build/caster_package/build
+[2.552s] creating /home/annette-robosync/caster_ws/build/caster_package/build/lib
+[2.553s] creating /home/annette-robosync/caster_ws/build/caster_package/build/lib/caster_package
+[2.555s] copying caster_package/__init__.py -> /home/annette-robosync/caster_ws/build/caster_package/build/lib/caster_package
+[2.556s] running install
+[2.559s] running install_lib
+[2.561s] creating /home/annette-robosync/caster_ws/install/caster_package/lib/python3.10/site-packages/caster_package
+[2.562s] copying /home/annette-robosync/caster_ws/build/caster_package/build/lib/caster_package/__init__.py -> /home/annette-robosync/caster_ws/install/caster_package/lib/python3.10/site-packages/caster_package
+[2.563s] byte-compiling /home/annette-robosync/caster_ws/install/caster_package/lib/python3.10/site-packages/caster_package/__init__.py to __init__.cpython-310.pyc
+[2.565s] running install_data
+[2.566s] creating /home/annette-robosync/caster_ws/install/caster_package/share/ament_index
+[2.567s] creating /home/annette-robosync/caster_ws/install/caster_package/share/ament_index/resource_index
+[2.568s] creating /home/annette-robosync/caster_ws/install/caster_package/share/ament_index/resource_index/packages
+[2.571s] copying resource/caster_package -> /home/annette-robosync/caster_ws/install/caster_package/share/ament_index/resource_index/packages
+[2.571s] copying package.xml -> /home/annette-robosync/caster_ws/install/caster_package/share/caster_package
+[2.572s] creating /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/urdf
+[2.577s] copying urdf/caster.urdf.xacro -> /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/urdf
+[2.577s] creating /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/launch
+[2.579s] copying launch/rviz.launch.py -> /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/launch
+[2.579s] creating /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/config
+[2.582s] copying config/caster.rviz -> /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/config
+[2.583s] creating /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/worlds
+[2.584s] creating /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/meshes
+[2.586s] running install_egg_info
+[2.590s] Copying ../../build/caster_package/caster_package.egg-info to /home/annette-robosync/caster_ws/install/caster_package/lib/python3.10/site-packages/caster_package-0.0.0-py3.10.egg-info
+[2.597s] running install_scripts
+[2.648s] Installing robot_state_publisher script to /home/annette-robosync/caster_ws/install/caster_package/lib/caster_package
+[2.649s] writing list of installed files to '/home/annette-robosync/caster_ws/build/caster_package/install.log'
+[2.704s] Invoked command in '/home/annette-robosync/caster_ws/src/caster_package' returned '0': PYTHONPATH=/home/annette-robosync/caster_ws/build/caster_package/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/annette-robosync/caster_ws/install/caster_package/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/caster_package build --build-base /home/annette-robosync/caster_ws/build/caster_package/build install --record /home/annette-robosync/caster_ws/build/caster_package/install.log --single-version-externally-managed install_data

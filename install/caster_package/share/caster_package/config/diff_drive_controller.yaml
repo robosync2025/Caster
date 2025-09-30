@@ -1,0 +1,37 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    diff_drive_controller:
+      type: diff_drive_controller/DiffDriveController
+      left_wheel_names: ["base_frontleft_wheel_joint"]
+      right_wheel_names: ["base_frontright_wheel_joint"]
+
+      wheel_separation: 0.26
+      wheel_radius: 0.0325
+
+      pose: robot_pose
+      twist: robot_twist
+
+      odom_frame_id: odom
+      base_frame_id: base_link
+
+      open_loop: true
+      enable_odom_tf: true
+
+      # Velocity and acceleration limits
+      linear:
+        x:
+          has_velocity_limits: true
+          max_velocity: 0.5   # m/s
+          has_acceleration_limits: true
+          max_acceleration: 0.5  # m/s^2
+      angular:
+        z:
+          has_velocity_limits: true
+          max_velocity: 1.0   # rad/s
+          has_acceleration_limits: true
+          max_acceleration: 1.0  # rad/s^2

@@ -1,0 +1,40 @@
+running egg_info
+creating ../../build/caster_package/caster_package.egg-info
+writing ../../build/caster_package/caster_package.egg-info/PKG-INFO
+writing dependency_links to ../../build/caster_package/caster_package.egg-info/dependency_links.txt
+writing entry points to ../../build/caster_package/caster_package.egg-info/entry_points.txt
+writing requirements to ../../build/caster_package/caster_package.egg-info/requires.txt
+writing top-level names to ../../build/caster_package/caster_package.egg-info/top_level.txt
+writing manifest file '../../build/caster_package/caster_package.egg-info/SOURCES.txt'
+reading manifest file '../../build/caster_package/caster_package.egg-info/SOURCES.txt'
+writing manifest file '../../build/caster_package/caster_package.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/annette-robosync/caster_ws/build/caster_package/build
+creating /home/annette-robosync/caster_ws/build/caster_package/build/lib
+creating /home/annette-robosync/caster_ws/build/caster_package/build/lib/caster_package
+copying caster_package/__init__.py -> /home/annette-robosync/caster_ws/build/caster_package/build/lib/caster_package
+running install
+running install_lib
+creating /home/annette-robosync/caster_ws/install/caster_package/lib/python3.10/site-packages/caster_package
+copying /home/annette-robosync/caster_ws/build/caster_package/build/lib/caster_package/__init__.py -> /home/annette-robosync/caster_ws/install/caster_package/lib/python3.10/site-packages/caster_package
+byte-compiling /home/annette-robosync/caster_ws/install/caster_package/lib/python3.10/site-packages/caster_package/__init__.py to __init__.cpython-310.pyc
+running install_data
+creating /home/annette-robosync/caster_ws/install/caster_package/share/ament_index
+creating /home/annette-robosync/caster_ws/install/caster_package/share/ament_index/resource_index
+creating /home/annette-robosync/caster_ws/install/caster_package/share/ament_index/resource_index/packages
+copying resource/caster_package -> /home/annette-robosync/caster_ws/install/caster_package/share/ament_index/resource_index/packages
+copying package.xml -> /home/annette-robosync/caster_ws/install/caster_package/share/caster_package
+creating /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/urdf
+copying urdf/caster.urdf.xacro -> /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/urdf
+creating /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/launch
+copying launch/rviz.launch.py -> /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/launch
+creating /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/config
+copying config/caster.rviz -> /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/config
+creating /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/worlds
+creating /home/annette-robosync/caster_ws/install/caster_package/share/caster_package/meshes
+running install_egg_info
+Copying ../../build/caster_package/caster_package.egg-info to /home/annette-robosync/caster_ws/install/caster_package/lib/python3.10/site-packages/caster_package-0.0.0-py3.10.egg-info
+running install_scripts
+Installing robot_state_publisher script to /home/annette-robosync/caster_ws/install/caster_package/lib/caster_package
+writing list of installed files to '/home/annette-robosync/caster_ws/build/caster_package/install.log'

@@ -1,0 +1,254 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="zeta">
+
+  <!-- === Package Path === -->
+  <xacro:property name="pkg_share" value="$(find caster_package)"/>
+
+  <!-- === Properties === -->
+  <xacro:property name="wheel_radius" value="0.0325"/>
+  <xacro:property name="wheel_length" value="0.03"/>
+  <xacro:property name="wheel_sep" value="0.26"/>
+  <xacro:property name="base_length" value="0.28"/>
+  <xacro:property name="base_width" value="0.23"/>
+  <xacro:property name="base_height" value="0.07"/>
+  <xacro:property name="top_length" value="0.15"/>
+  <xacro:property name="top_width" value="0.085"/>
+  <xacro:property name="top_height" value="0.038"/>
+  <xacro:property name="lidar_radius" value="0.033"/>
+  <xacro:property name="lidar_height" value="0.018"/>
+  
+  <!-- Caster wheel properties - spherical but same size as front wheels -->
+  <xacro:property name="caster_radius" value="${wheel_radius}"/>
+  <xacro:property name="caster_length" value="${wheel_length}"/>
+  <!-- Caster height offset - middle of sphere should be at wheel center height (0) -->
+  <xacro:property name="caster_height_offset" value="0"/>
+
+  <!-- === Materials === -->
+  <material name="grey"><color rgba="0.7 0.7 0.7 1"/></material>
+  <material name="green"><color rgba="0 0.6 0 1"/></material>
+  <material name="white"><color rgba="1 1 1 1"/></material>
+  <material name="black"><color rgba="0.1 0.1 0.1 1"/></material>
+
+  <!-- === Wheel Macro === -->
+  <xacro:macro name="wheel_link" params="name">
+    <link name="${name}">
+      <visual>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_length}"/></geometry>
+        <origin xyz="0 0 0" rpy="1.57 0 0"/>
+        <material name="grey"/>
+      </visual>
+      <collision>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_length}"/></geometry>
+        <origin xyz="0 0 0" rpy="1.57 0 0"/>
+      </collision>
+      <inertial>
+        <mass value="0.2"/>
+        <inertia ixx="0.0001" ixy="0.0" ixz="0.0"
+                 iyy="0.0002" iyz="0.0"
+                 izz="0.0001"/>
+      </inertial>
+    </link>
+  </xacro:macro>
+
+  <!-- === Caster Wheel Macro === -->
+  <xacro:macro name="caster_wheel" params="name side">
+    <link name="${name}_wheel">
+      <visual>
+        <!-- Keep as sphere but with same radius as front wheels -->
+        <geometry><sphere radius="${caster_radius}"/></geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <material name="black"/>
+      </visual>
+      <collision>
+        <geometry><sphere radius="${caster_radius}"/></geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </collision>
+      <inertial>
+        <!-- Increased mass to match front wheels -->
+        <mass value="0.2"/>
+        <inertia ixx="0.0001" ixy="0.0" ixz="0.0"
+                 iyy="0.0001" iyz="0.0"
+                 izz="0.0001"/>
+      </inertial>
+    </link>
+    
+    <link name="${name}_fork">
+      <visual>
+        <geometry><cylinder radius="0.005" length="${caster_length}"/></geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <material name="grey"/>
+      </visual>
+      <collision>
+        <geometry><cylinder radius="0.005" length="${caster_length}"/></geometry>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+      </collision>
+      <inertial>
+        <mass value="0.02"/>
+        <inertia ixx="0.000001" ixy="0.0" ixz="0.0"
+                 iyy="0.000001" iyz="0.0"
+                 izz="0.000001"/>
+      </inertial>
+    </link>
+    
+    <!-- Joint between fork and wheel -->
+    <joint name="${name}_fork_joint" type="continuous">
+      <parent link="${name}_fork"/>
+      <child link="${name}_wheel"/>
+      <origin xyz="0 0 0" rpy="1.57 0 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+    
+    <!-- Joint between base and fork (caster rotation) -->
+    <!-- Positioned so middle of sphere is at same height as wheel centers (z=0) -->
+    <joint name="${name}_caster_joint" type="continuous">
+      <parent link="base_link"/>
+      <child link="${name}_fork"/>
+      <origin xyz="-0.1075 ${side * wheel_sep/2} ${caster_height_offset}" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+    </joint>
+  </xacro:macro>
+
+  <link name="base_link">
+    <visual>
+      <geometry><box size="${base_length} ${base_width} ${base_height}"/></geometry>
+      <origin xyz="0 0 ${base_height/2}" rpy="0 0 0"/>
+      <material name="green"/>
+    </visual>
+    <collision>
+      <geometry><box size="${base_length} ${base_width} ${base_height}"/></geometry>
+      <origin xyz="0 0 ${base_height/2}" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="1.5"/>
+      <inertia ixx="0.003" ixy="0.0" ixz="0.0"
+               iyy="0.002" iyz="0.0"
+               izz="0.003"/>
+    </inertial>
+  </link>
+
+  <link name="top_floor">
+    <visual>
+      <geometry><box size="${top_length} ${top_width} ${top_height}"/></geometry>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <material name="green"/>
+    </visual>
+    <collision>
+      <geometry><box size="${top_length} ${top_width} ${top_height}"/></geometry>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="0.3"/>
+      <inertia ixx="0.0001" ixy="0.0" ixz="0.0"
+               iyy="0.0001" iyz="0.0"
+               izz="0.0001"/>
+    </inertial>
+  </link>
+
+  <link name="lidar">
+    <visual>
+      <geometry><cylinder radius="${lidar_radius}" length="${lidar_height}"/></geometry>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <material name="white"/>
+    </visual>
+    <collision>
+      <geometry><cylinder radius="${lidar_radius}" length="${lidar_height}"/></geometry>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.00001" ixy="0.0" ixz="0.0"
+               iyy="0.00001" iyz="0.0"
+               izz="0.00001"/>
+    </inertial>
+  </link>
+
+  <!-- Front wheels (driven) -->
+  <xacro:wheel_link name="frontleft_wheel"/>
+  <xacro:wheel_link name="frontright_wheel"/>
+
+  <!-- Rear caster wheels -->
+  <xacro:caster_wheel name="left_caster" side="1"/>
+  <xacro:caster_wheel name="right_caster" side="-1"/>
+
+  <joint name="base_top_floor_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="top_floor"/>
+    <origin xyz="0 0 0.085" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="base_lidar_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="lidar"/>
+    <origin xyz="0 0 0.103" rpy="0 0 0"/>
+  </joint>
+
+  <!-- Front wheel joints (driven wheels) -->
+  <joint name="base_frontleft_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="frontleft_wheel"/>
+    <origin xyz="0.1075 ${wheel_sep/2} 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <command_interface name="velocity"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+  </joint>
+
+  <joint name="base_frontright_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="frontright_wheel"/>
+    <origin xyz="0.1075 -${wheel_sep/2} 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <command_interface name="velocity"/>
+    <state_interface name="position"/>
+    <state_interface name="velocity"/>
+  </joint>
+
+  <!-- === Transmissions === -->
+  <xacro:macro name="wheel_transmission" params="joint_name actuator_name">
+    <transmission name="${joint_name}_trans">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="${joint_name}">
+        <hardwareInterface>velocity</hardwareInterface>
+      </joint>
+      <actuator name="${actuator_name}">
+        <mechanicalReduction>1</mechanicalReduction>
+      </actuator>
+    </transmission>
+  </xacro:macro>
+
+  <!-- Only front wheels have transmissions now -->
+  <xacro:wheel_transmission joint_name="base_frontleft_wheel_joint" actuator_name="frontleft_motor"/>
+  <xacro:wheel_transmission joint_name="base_frontright_wheel_joint" actuator_name="frontright_motor"/>
+
+  <gazebo>
+    <plugin name="ros2_control" filename="libgazebo_ros2_control.so">
+      <parameters>${pkg_share}/config/diff_drive_controller.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+  <!-- === Lidar Sensor === -->
+  <gazebo reference="lidar">
+    <sensor type="ray" name="lidar_sensor">
+      <update_rate>30</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>720</samples>
+            <resolution>1</resolution>
+            <min_angle>-1.57</min_angle>
+            <max_angle>1.57</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.1</min>
+          <max>10.0</max>
+        </range>
+      </ray>
+      <plugin name="gazebo_ros_laser" filename="libgazebo_ros_laser.so">
+        <topicName>/scan</topicName>
+        <frameName>lidar</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+</robot>
